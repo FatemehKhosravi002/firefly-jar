@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firefly Jar · small lights, big picture</title>
+<meta name="description" content="Every day, add one small thing you learned. Watch your jar fill with light.">
+<style>
+  :root{
+    --night:#0b1026; --night2:#141b3d; --ink:#eef1ff; --muted:#a7b0d8;
+    --glow:#ffe27a; --glow2:#ffb84d; --card:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.12); --frontend:#7dd3fc; --ai:#c4b5fd; --english:#86efac; --life:#fda4af;
+  }
+  *{box-sizing:border-box} body{margin:0;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(1000px 600px at 80% -10%,#2a356e 0,transparent 60%),
+               radial-gradient(800px 500px at 10% 110%,#1d2a5e 0,transparent 55%),var(--night);
+    color:var(--ink);min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-size:28px;font-weight:800;letter-spacing:.2px}
+  .logo span{color:var(--glow);text-shadow:0 0 18px rgba(255,226,122,.8)}
+  .tag{color:var(--muted);margin-top:4px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;text-align:center;min-width:96px}
+  .stat b{display:block;font-size:22px;color:var(--glow)} .stat small{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:24px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(6px)}
+  .card h2{margin:0 0 6px;font-size:19px} .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+  /* Jar */
+  .jar-zone{display:flex;flex-direction:column;align-items:center}
+  .jar{position:relative;width:min(340px,80vw);height:400px;margin-top:8px}
+  .lid{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:26px;border-radius:8px;
+    background:linear-gradient(#8a6d3b,#6d5527);box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:3}
+  .glass{position:absolute;top:24px;left:0;right:0;bottom:0;border:3px solid rgba(190,220,255,.35);
+    border-radius:36px 36px 48px 48px;background:linear-gradient(160deg,rgba(160,200,255,.10),rgba(160,200,255,.02) 55%);
+    overflow:hidden;box-shadow:inset 0 0 60px rgba(120,160,255,.12),0 24px 50px rgba(0,0,0,.45)}
+  .glass::after{content:"";position:absolute;top:0;bottom:0;left:26px;width:34px;
+    background:linear-gradient(rgba(255,255,255,.16),transparent);border-radius:20px;filter:blur(2px)}
+  .firefly{position:absolute;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,var(--glow) 45%,transparent 72%);
+    box-shadow:0 0 14px 5px rgba(255,214,90,.55);animation:float ease-in-out infinite alternate;cursor:pointer}
+  @keyframes float{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+  .jar-caption{color:var(--muted);text-align:center;margin-top:14px;font-size:14px;max-width:340px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:13px;color:var(--muted)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  /* Form */
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  input,textarea,select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;
+    color:var(--ink);padding:11px 12px;font:inherit}
+  textarea{min-height:74px;resize:vertical}
+  .cats{display:flex;gap:8px;flex-wrap:wrap}
+  .cat{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+  .cat.on{background:var(--glow);color:#3a2c00;border-color:var(--glow);font-weight:700}
+  .add{margin-top:16px;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;cursor:pointer;
+    background:linear-gradient(135deg,var(--glow),var(--glow2));color:#3a2c00;box-shadow:0 10px 26px rgba(255,184,77,.35)}
+  .add:active{transform:translateY(1px)}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px;cursor:pointer;font:inherit}
+  /* Timeline */
+  .timeline{margin-top:20px}
+  .entry{display:flex;gap:14px;padding:14px 4px;border-bottom:1px dashed var(--line)}
+  .entry:last-child{border-bottom:0}
+  .entry .spark{flex:0 0 auto;width:14px;height:14px;border-radius:50%;margin-top:5px;
+    background:radial-gradient(circle,#fffbe0,var(--glow) 55%,transparent 75%);box-shadow:0 0 12px 4px rgba(255,214,90,.5)}
+  .entry h3{margin:0;font-size:16px}.entry p{margin:4px 0 0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-right:6px}
+  .del{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+  .empty{color:var(--muted);text-align:center;padding:26px 10px}
+  footer{color:var(--muted);text-align:center;margin-top:34px;font-size:13px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1c2450;
+    border:1px solid var(--line);padding:12px 18px;border-radius:999px;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="logo">Firefly <span>Jar</span></div>
+      <div class="tag">Small lights. Big picture. One tiny learning a day.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-total">0</b><small>fireflies</small></div>
+      <div class="stat"><b id="st-streak">0</b><small>day streak</small></div>
+      <div class="stat"><b id="st-week">0</b><small>this week</small></div>
+      <div class="stat"><b id="st-min">0</b><small>minutes</small></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card jar-zone">
+      <h2>Your jar</h2>
+      <p class="hint">Every entry becomes one firefly. Tap a firefly to see what it was.</p>
+      <div class="jar"><div class="lid"></div><div class="glass" id="glass"></div></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--frontend)"></i>Frontend</span>
+        <span><i class="dot" style="background:var(--ai)"></i>AI</span>
+        <span><i class="dot" style="background:var(--english)"></i>English</span>
+        <span><i class="dot" style="background:var(--life)"></i>Life</span>
+      </div>
+      <p class="jar-caption" id="jar-caption"></p>
+    </section>
+
+    <section class="card">
+      <h2>Add today's firefly</h2>
+      <p class="hint">Tiny counts. One concept, one bug fixed, one new word.</p>
+      <label>What did you learn?</label>
+      <input id="f-title" placeholder="e.g. Flexbox: justify-content vs align-items">
+      <label>A little more (optional)</label>
+      <textarea id="f-note" placeholder="What clicked? What will you try tomorrow?"></textarea>
+      <label>Category</label>
+      <div class="cats" id="f-cats">
+        <button class="cat on" data-cat="Frontend">Frontend</button>
+        <button class="cat" data-cat="AI">AI</button>
+        <button class="cat" data-cat="English">English</button>
+        <button class="cat" data-cat="Life">Life</button>
+      </div>
+      <div class="row">
+        <div><label>Minutes</label><input id="f-min" type="number" min="1" value="30"></div>
+        <div><label>Date</label><input id="f-date" type="date"></div>
+      </div>
+      <button class="add" id="f-add">Release the firefly</button>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" id="btn-export">Export backup</button>
+        <button class="ghost" id="btn-import">Import backup</button>
+        <input type="file" id="file-import" accept="application/json" hidden>
+      </div>
+      <p class="hint" style="margin-top:12px">Your jar lives in this browser. Export a backup now and then to keep it safe.</p>
+    </section>
+  </div>
+
+  <section class="card timeline">
+    <h2>The path so far</h2>
+    <p class="hint">Every little step, newest first. This is the big picture being built.</p>
+    <div id="list"></div>
+  </section>
+
+  <footer>Firefly Jar · made for slow, steady, glowing progress</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "firefly-jar-v1";
+const COLORS = {Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
+const $ = id => document.getElementById(id);
+let entries = [];
+try { entries = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { entries = []; }
+let cat = "Frontend";
+
+$("f-date").value = new Date().toISOString().slice(0,10);
+document.querySelectorAll("#f-cats .cat").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#f-cats .cat").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); cat = b.dataset.cat;
+});
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(entries)); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2600); }
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+// stable pseudo-random position per entry id
+function seeded(id, salt){ let h=0; const s=id+salt;
+  for(let i=0;i<s.length;i++) h=(h*31 + s.charCodeAt(i))>>>0; return (h%1000)/1000; }
+
+function streak(){
+  const days = new Set(entries.map(e => e.date));
+  let n=0, d=new Date();
+  if(!days.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
+  while(days.has(d.toISOString().slice(0,10))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+
+function render(){
+  const sorted = [...entries].sort((a,b)=> b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  $("st-total").textContent = entries.length;
+  $("st-streak").textContent = streak();
+  const weekAgo = new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+  $("st-week").textContent = entries.filter(e=>e.date>=weekAgo).length;
+  $("st-min").textContent = entries.reduce((s,e)=>s+(+e.minutes||0),0);
+
+  const glass = $("glass"); glass.innerHTML = "";
+  entries.slice(-220).forEach(e => {
+    const f = document.createElement("div"); f.className="firefly";
+    const size = 7 + seeded(e.id,"s")*9;
+    f.style.width = f.style.height = size+"px";
+    f.style.left = (6 + seeded(e.id,"x")*86)+"%";
+    f.style.top  = (8 + seeded(e.id,"y")*84)+"%";
+    f.style.background = `radial-gradient(circle,#fffbe0 0,${COLORS[e.category]||"#ffe27a"} 45%,transparent 72%)`;
+    f.style.setProperty("--dx", (seeded(e.id,"dx")*36-18)+"px");
+    f.style.setProperty("--dy", (seeded(e.id,"dy")*36-18)+"px");
+    f.style.animationDuration = (2.4 + seeded(e.id,"t")*3.4)+"s";
+    f.title = e.title;
+    f.onclick = () => toast(e.date + " · " + e.title);
+    glass.appendChild(f);
+  });
+  $("jar-caption").textContent = entries.length===0
+    ? "Your jar is empty and waiting. Add the first small thing you learned today."
+    : entries.length<10 ? "A few brave lights. Keep going, the jar notices every one."
+    : entries.length<50 ? "Look at that glow. Small steps are becoming a picture."
+    : entries.length<150 ? "This jar is seriously shining. That is months of tiny wins."
+    : "A whole sky in a jar. You built this, one day at a time.";
+
+  $("list").innerHTML = sorted.length ? sorted.map(e => `
+    <div class="entry">
+      <div class="spark" style="background:radial-gradient(circle,#fffbe0,${COLORS[e.category]||"#ffe27a"} 55%,transparent 75%)"></div>
+      <div>
+        <h3>${esc(e.title)}</h3>
+        ${e.note?`<p>${esc(e.note)}</p>`:""}
+        <div class="meta"><span class="pill">${esc(e.category)}</span>${e.date} · ${+e.minutes||0} min</div>
+      </div>
+      <button class="del" data-del="${e.id}" title="Remove">×</button>
+    </div>`).join("")
+    : `<div class="empty">No fireflies yet. Today's tiny learning goes here.</div>`;
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    entries = entries.filter(e => e.id !== b.dataset.del); save(); render();
+  });
+}
+
+$("f-add").onclick = () => {
+  const title = $("f-title").value.trim();
+  if(!title){ toast("Write the small thing you learned first"); $("f-title").focus(); return; }
+  entries.push({ id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    title, note: $("f-note").value.trim(), category: cat,
+    minutes: Math.max(1, +$("f-min").value||30), date: $("f-date").value || new Date().toISOString().slice(0,10) });
+  save(); render();
+  $("f-title").value=""; $("f-note").value="";
+  toast("Firefly released. The jar glows a little brighter.");
+};
+$("f-title").addEventListener("keydown", e => { if(e.key==="Enter") $("f-add").click(); });
+
+$("btn-export").onclick = () => {
+  const blob = new Blob([JSON.stringify(entries,null,2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "firefly-jar-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("btn-import").onclick = () => $("file-import").click();
+$("file-import").onchange = ev => {
+  const file = ev.target.files[0]; if(!file) return;
+  file.text().then(t => {
+    const data = JSON.parse(t);
+    if(!Array.isArray(data)) throw new Error("bad file");
+    const ids = new Set(entries.map(e=>e.id));
+    entries = entries.concat(data.filter(e=>e && e.title && !ids.has(e.id)));
+    save(); render(); toast("Backup imported. Welcome back, fireflies.");
+  }).catch(()=>toast("That file did not look like a Firefly Jar backup."));
+};
+render();
+</script>
+</body>
+</html>
