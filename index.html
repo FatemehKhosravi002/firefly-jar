@@ -350,14 +350,50 @@ $("file-import").onchange = ev => {
 };
 $("btn-share").onclick = async () => {
   const all = allEntries();
-  const text = `شیشه‌ی شب‌تاب من ${all.length} شب‌تاب دارد و ${streak()} روز پیاپی روشن مانده است. هر روز یک یادگیری کوچولو. تو هم شیشه‌ی خودت را بساز:`;
-  const url = location.href;
-  if(navigator.share){
-    try { await navigator.share({title:"شیشه‌ی شب‌تاب", text, url}); } catch(e){}
-  } else {
-    await navigator.clipboard.writeText(text + " " + url);
-    toast("متن اشتراک‌گذاری کپی شد");
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1350;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,0,1350);
+  g.addColorStop(0,"#141b3d"); g.addColorStop(1,"#0b1026");
+  x.fillStyle = g; x.fillRect(0,0,1080,1350);
+  for(let i=0;i<90;i++){
+    x.fillStyle = "rgba(255,255,255," + (0.15+Math.random()*0.6) + ")";
+    x.beginPath(); x.arc(Math.random()*1080, Math.random()*1350, Math.random()*2.2, 0, 7); x.fill();
   }
+  // jar
+  const jx=290, jy=330, jw=500, jh=640;
+  x.fillStyle = "#8a6d3b"; x.fillRect(jx+40, jy-46, jw-80, 46);
+  x.strokeStyle = "rgba(190,220,255,.85)"; x.lineWidth = 10;
+  x.beginPath(); x.roundRect(jx, jy, jw, jh, 60); x.stroke();
+  x.fillStyle = "rgba(160,200,255,.07)";
+  x.beginPath(); x.roundRect(jx, jy, jw, jh, 60); x.fill();
+  // fireflies
+  const shown = all.slice(0, 120);
+  shown.forEach((e,i)=>{
+    const fx = jx+50+Math.random()*(jw-100), fy = jy+50+Math.random()*(jh-100);
+    const col = topics[e.category] || "#fde68a";
+    const rg = x.createRadialGradient(fx,fy,0,fx,fy,34);
+    rg.addColorStop(0,col); rg.addColorStop(1,"rgba(0,0,0,0)");
+    x.fillStyle = rg; x.beginPath(); x.arc(fx,fy,34,0,7); x.fill();
+    x.fillStyle = "#fffbe6"; x.beginPath(); x.arc(fx,fy,5,0,7); x.fill();
+  });
+  x.textAlign = "center";
+  x.fillStyle = "#f5f0dc"; x.font = "bold 72px Tahoma, sans-serif";
+  x.fillText("شیشه‌ی شب‌تاب من", 540, 180);
+  x.font = "44px Tahoma, sans-serif"; x.fillStyle = "#cbd5e1";
+  x.fillText(all.length + " شب‌تاب · " + streak() + " روز پیاپی", 540, 1090);
+  x.font = "36px Tahoma, sans-serif"; x.fillStyle = "#94a3b8";
+  x.fillText("هر روز یک یادگیری کوچولو", 540, 1160);
+  x.font = "30px Tahoma, sans-serif";
+  x.fillText("fatemehkhosravi002.github.io/firefly-jar", 540, 1260);
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  const file = new File([blob], "firefly-jar.png", {type:"image/png"});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({files:[file], title:"شیشه‌ی شب‌تاب"}); return; } catch(e){}
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "firefly-jar.png"; a.click();
+  toast("عکس شیشه‌ات دانلود شد");
 };
 renderTopics();
 render();
