@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>شیشه‌ی شب‌تاب · نورهای کوچک، تصویر بزرگ</title>
 <meta name="description" content="Every day, add one small thing you learned. Watch your jar fill with light.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
   :root{
     --night:#0b1026; --night2:#141b3d; --ink:#eef1ff; --muted:#a7b0d8;
@@ -46,16 +47,16 @@
   /* Form */
   label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
   input,textarea,select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;
-    color:var(--ink);padding:11px 12px;font:inherit}
+    color:var(--ink);padding:11px 12px;font-family:Vazirmatn,Tahoma,sans-serif}
   textarea{min-height:74px;resize:vertical}
   .cats{display:flex;gap:8px;flex-wrap:wrap}
-  .cat{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+  .cat{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:Vazirmatn,Tahoma,sans-serif}
   .cat.on{background:var(--glow);color:#3a2c00;border-color:var(--glow);font-weight:700}
-  .add{margin-top:16px;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;cursor:pointer;
+  .add{margin-top:16px;width:100%;border:0;border-radius:14px;padding:14px;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800;cursor:pointer;
     background:linear-gradient(135deg,var(--glow),var(--glow2));color:#3a2c00;box-shadow:0 10px 26px rgba(255,184,77,.35)}
   .add:active{transform:translateY(1px)}
   .row{display:flex;gap:10px}.row>*{flex:1}
-  .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px;cursor:pointer;font:inherit}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px;cursor:pointer;font-family:Vazirmatn,Tahoma,sans-serif}
   /* Timeline */
   .timeline{margin-top:20px}
   .entry{display:flex;gap:14px;padding:14px 4px;border-bottom:1px dashed var(--line)}
@@ -304,13 +305,13 @@ $("btn-share").onclick = async () => {
     x.fillStyle = "#fffbe6"; x.beginPath(); x.arc(fx,fy,5,0,7); x.fill();
   });
   x.textAlign = "center";
-  x.fillStyle = "#f5f0dc"; x.font = "bold 72px Tahoma, sans-serif";
+  x.fillStyle = "#f5f0dc"; x.font = "bold 72px Vazirmatn, Tahoma, sans-serif";
   x.fillText("شیشه‌ی شب‌تاب من", 540, 180);
-  x.font = "44px Tahoma, sans-serif"; x.fillStyle = "#cbd5e1";
+  x.font = "44px Vazirmatn, Tahoma, sans-serif"; x.fillStyle = "#cbd5e1";
   x.fillText(all.length + " شب‌تاب · " + streak() + " روز پیاپی", 540, 1090);
-  x.font = "36px Tahoma, sans-serif"; x.fillStyle = "#94a3b8";
+  x.font = "36px Vazirmatn, Tahoma, sans-serif"; x.fillStyle = "#94a3b8";
   x.fillText("هر روز یک یادگیری کوچولو", 540, 1160);
-  x.font = "30px Tahoma, sans-serif";
+  x.font = "30px Vazirmatn, Tahoma, sans-serif";
   x.fillText("fatemehkhosravi002.github.io/firefly-jar", 540, 1260);
   const blob = await new Promise(r => c.toBlob(r, "image/png"));
   const file = new File([blob], "firefly-jar.png", {type:"image/png"});
