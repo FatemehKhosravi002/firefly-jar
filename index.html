@@ -117,8 +117,9 @@
       <p class="jar-caption" id="jar-caption"></p>
     </section>
 
-    <section class="card">
+    <section class="card" id="add-card">
       <h2>شب‌تاب امروز</h2>
+      <p class="hint" id="login-gate">برای افزودن شب‌تاب اول وارد حسابت شو. شیشه‌ی هر کس فقط برای خودش است.</p>
       <p class="hint">کوچولو هم حساب است. یک مفهوم، یک باگ، یک کلمه‌ی تازه.</p>
       <label>امروز چه یاد گرفتی؟</label>
       <input id="f-title" placeholder="مثلاً: فرق justify-content و align-items در Flexbox">
@@ -167,7 +168,7 @@ const sb = (SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let user = null;
 const KEY = "firefly-jar-v1";
-const DEFAULT_TOPICS = {"فرانت‌اند":"#7dd3fc", "هوش مصنوعی":"#c4b5fd", "انگلیسی":"#86efac", "زندگی":"#fda4af", Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
+const DEFAULT_TOPICS = {"مطالعه":"#7dd3fc", "کار":"#c4b5fd", "ورزش":"#86efac", "زندگی":"#fda4af"};
 let topics = {};
 try { topics = JSON.parse(localStorage.getItem(KEY+"-topics")) || {...DEFAULT_TOPICS}; }
 catch(e){ topics = {...DEFAULT_TOPICS}; }
@@ -223,6 +224,15 @@ async function loadMine(){
   render();
 }
 function authUI(){
+  TOPIC_KEY = "firefly-jar-v1-topics-" + (user ? user.id : "guest");
+  try { topics = JSON.parse(localStorage.getItem(TOPIC_KEY)) || {...DEFAULT_TOPICS}; }
+  catch(e){ topics = {...DEFAULT_TOPICS}; }
+  if(!topics[selectedCat]) selectedCat = Object.keys(topics)[0];
+  renderTopics();
+  const gate = document.getElementById("login-gate");
+  if(gate) gate.hidden = !!user;
+  document.querySelectorAll("#add-card input, #add-card textarea, #add-card button, #btn-export, #btn-import")
+    .forEach(el => el.disabled = !user);
   $("auth-form").hidden = !!user;
   $("auth-user").hidden = !user;
   if(user) $("a-who").textContent = user.email;
