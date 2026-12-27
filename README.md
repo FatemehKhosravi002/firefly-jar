@@ -1,26 +1,31 @@
-# Firefly Jar
+<div align="center">
 
-Small lights. Big picture.
+# شیشه‌ی شب‌تاب · Firefly Jar
 
-Every day, add one small thing you learned. It becomes a firefly in your jar.
-Over weeks and months, the jar fills with light and you can see every little
-step that built the big picture.
+### نورهای کوچک، تصویر بزرگ
 
-## How it works
+**[fatemehkhosravi002.github.io/firefly-jar](https://fatemehkhosravi002.github.io/firefly-jar/)**
 
-- Add a tiny learning each day: a CSS trick, an AI concept, a new English
-  word, anything. Tiny counts.
-- Each entry becomes a glowing firefly in the jar, colored by category:
-  Frontend, AI, English, Life.
-- Track your streak, this week's fireflies, and total minutes.
-- Tap a firefly to remember what it was.
-- Export/import a JSON backup so your jar is never lost.
+</div>
 
-## Tech
+هر روز یک چیز کوچولو یاد بگیر و بیندازش توی شیشه‌ات. هر یادگیری یک شب‌تاب
+می‌شود. هفته‌ها و ماه‌ها که بگذرد، شیشه پر از نور می‌شود و همه‌ی قدم‌های
+کوچکی را می‌بینی که تصویر بزرگ را ساختند.
 
-One static `index.html`, no build step, no backend. Data lives in your
-browser's localStorage. Hosted free on GitHub Pages.
+## چطور کار می‌کند
 
-## Run locally
+- بدون حساب و بدون ورود. شیشه‌ی هر کس فقط در مرورگر خودش زندگی می‌کند
+  و هیچ‌کس شیشه‌ی دیگری را نمی‌بیند.
+- موضوع‌های خودت را با رنگ خودت بساز. شب‌تاب‌هایت با رنگ تو می‌درخشند.
+- روزهای پیاپی، شب‌تاب‌های این هفته و دقیقه‌ها را ببین.
+- روی هر شب‌تاب بزن تا یادت بیاید چه بود.
+- با دکمه‌ی اشتراک‌گذاری، عکس شیشه‌ات را برای هر کسی بفرست.
+- پشتیبان بگیر و برگردان تا شیشه‌ات هیچ‌وقت گم نشود.
 
-Open `index.html` in a browser. That is all.
+## فناوری
+
+یک فایل `index.html` ثابت، بدون بیلد و بدون سرور. داده‌ها در
+localStorage مرورگر می‌مانند. فونت وزیرمتن از صابر راستی‌کردار.
+میزبان رایگان روی GitHub Pages.
+
+ساخته‌شده توسط [بهار](https://github.com/FatemehKhosravi002)
