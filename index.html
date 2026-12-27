@@ -89,24 +89,6 @@
     </div>
   </header>
 
-  <section class="card" id="auth-card" style="margin-top:24px">
-    <h2>شیشه‌ی تو، فقط برای تو</h2>
-    <p class="hint" id="auth-hint">وارد شو تا شیشه‌ی خودت را ببینی. هیچ‌کس دیگری شب‌تاب‌هایت را نمی‌بیند.</p>
-    <div id="auth-form">
-      <div class="row">
-        <input id="a-email" type="email" placeholder="ایمیل" autocomplete="email">
-        <input id="a-pass" type="password" placeholder="رمز عبور" autocomplete="current-password">
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="add" id="a-login" style="margin:0">ورود</button>
-        <button class="ghost" id="a-signup">ساخت حساب</button>
-      </div>
-    </div>
-    <div id="auth-user" hidden>
-      <p class="hint">وارد شده‌ای با <b id="a-who"></b>. این شیشه فقط برای توست.</p>
-      <button class="ghost" id="a-logout">خروج</button>
-    </div>
-  </section>
 
   <div class="grid">
     <section class="card jar-zone">
@@ -119,7 +101,6 @@
 
     <section class="card" id="add-card">
       <h2>شب‌تاب امروز</h2>
-      <p class="hint" id="login-gate">برای افزودن شب‌تاب اول وارد حسابت شو. شیشه‌ی هر کس فقط برای خودش است.</p>
       <p class="hint">کوچولو هم حساب است. یک مفهوم، یک باگ، یک کلمه‌ی تازه.</p>
       <label>امروز چه یاد گرفتی؟</label>
       <input id="f-title" placeholder="مثلاً: فرق justify-content و align-items در Flexbox">
@@ -158,15 +139,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Fill these two from your Supabase project (Settings, API). The anon key is
-// public by design; row-level security keeps every jar private.
-const SUPABASE_URL = "https://waxkmnkekkzwnrfrapjl.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndheGttbmtla2t6d25yZnJhcGpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjc5NzcsImV4cCI6MjExMzk0Mzk3N30.W0JI6yulDa84xQQCwS0ZcVLTKR7mnFkGliMIize31F0";
-const sb = (SUPABASE_URL && window.supabase)
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let user = null;
 const KEY = "firefly-jar-v1";
 const DEFAULT_TOPICS = {"مطالعه":"#7dd3fc", "کار":"#c4b5fd", "ورزش":"#86efac", "زندگی":"#fda4af"};
 let topics = {};
@@ -206,54 +179,7 @@ $("t-add").onclick = () => {
   toast("موضوع اضافه شد: " + name);
 };
 
-function save(){
-  if(sb && user){
-    sb.from("entries").upsert(entries.map(e=>({...e, user_id:user.id})))
-      .then(({error})=>{ if(error) toast("ذخیره در حسابت نشد"); });
-  } else {
-    localStorage.setItem(KEY, JSON.stringify(entries));
-  }
-}
-async function loadMine(){
-  if(sb && user){
-    const {data, error} = await sb.from("entries").select("*").eq("user_id", user.id);
-    if(!error && data) entries = data;
-  } else {
-    try { entries = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ entries = []; }
-  }
-  render();
-}
-function authUI(){
-  TOPIC_KEY = "firefly-jar-v1-topics-" + (user ? user.id : "guest");
-  try { topics = JSON.parse(localStorage.getItem(TOPIC_KEY)) || {...DEFAULT_TOPICS}; }
-  catch(e){ topics = {...DEFAULT_TOPICS}; }
-  if(!topics[selectedCat]) selectedCat = Object.keys(topics)[0];
-  renderTopics();
-  const gate = document.getElementById("login-gate");
-  if(gate) gate.hidden = !!user;
-  document.querySelectorAll("#add-card input, #add-card textarea, #add-card button, #btn-export, #btn-import")
-    .forEach(el => el.disabled = !user);
-  $("auth-form").hidden = !!user;
-  $("auth-user").hidden = !user;
-  if(user) $("a-who").textContent = user.email;
-  if(!sb) $("auth-hint").textContent =
-    "حالت آزمایشی: شیشه‌ات فقط در همین مرورگر ذخیره می‌شود.";
-}
-if(sb){
-  sb.auth.getSession().then(async ({data})=>{ user = data.session?.user || null; authUI(); await loadMine(); });
-  sb.auth.onAuthStateChange(async (_e, session)=>{ user = session?.user || null; authUI(); await loadMine(); });
-} else { authUI(); }
-$("a-login").onclick = async () => {
-  if(!sb){ toast("حساب‌ها هنوز وصل نشده‌اند"); return; }
-  const {error} = await sb.auth.signInWithPassword({email:$("a-email").value.trim(), password:$("a-pass").value});
-  toast(error ? error.message : "به شیشه‌ات خوش برگشتی");
-};
-$("a-signup").onclick = async () => {
-  if(!sb){ toast("حساب‌ها هنوز وصل نشده‌اند"); return; }
-  const {error} = await sb.auth.signUp({email:$("a-email").value.trim(), password:$("a-pass").value});
-  toast(error ? error.message : "حساب ساخته شد. ایمیلت را تایید کن و وارد شو.");
-};
-$("a-logout").onclick = async () => { if(sb) await sb.auth.signOut(); entries=[]; render(); };
+function save(){ localStorage.setItem(KEY, JSON.stringify(entries)); }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
   setTimeout(()=>t.classList.remove("show"), 2600); }
 function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -397,7 +323,7 @@ $("btn-share").onclick = async () => {
 };
 renderTopics();
 render();
-if(!sb) fetch("entries.json").then(r=>r.ok?r.json():[]).then(data=>{
+/* jar is private to this browser */ if(false) fetch("entries.json").then(r=>r.ok?r.json():[]).then(data=>{
   if(Array.isArray(data)){ sharedEntries=data; render(); }
 }).catch(()=>{});
 </script>
