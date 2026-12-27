@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Firefly Jar · small lights, big picture</title>
+<title>شیشه‌ی شب‌تاب · نورهای کوچک، تصویر بزرگ</title>
 <meta name="description" content="Every day, add one small thing you learned. Watch your jar fill with light.">
 <style>
   :root{
@@ -77,82 +77,83 @@
 <div class="wrap">
   <header>
     <div>
-      <div class="logo">Firefly <span>Jar</span></div>
-      <div class="tag">Small lights. Big picture. One tiny learning a day.</div>
+      <div class="logo">شیشه‌ی <span>شب‌تاب</span></div>
+      <div class="tag">نورهای کوچک، تصویر بزرگ. هر روز یک یادگیری کوچولو.</div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="st-total">0</b><small>fireflies</small></div>
-      <div class="stat"><b id="st-streak">0</b><small>day streak</small></div>
-      <div class="stat"><b id="st-week">0</b><small>this week</small></div>
-      <div class="stat"><b id="st-min">0</b><small>minutes</small></div>
+      <button class="add" id="btn-share" style="margin:0;padding:12px 20px">شیشه‌ام را به اشتراک بگذار</button>
+      <div class="stat"><b id="st-total">0</b><small>شب‌تاب</small></div>
+      <div class="stat"><b id="st-streak">0</b><small>روز پیاپی</small></div>
+      <div class="stat"><b id="st-week">0</b><small>این هفته</small></div>
+      <div class="stat"><b id="st-min">0</b><small>دقیقه</small></div>
     </div>
   </header>
 
   <section class="card" id="auth-card" style="margin-top:24px">
-    <h2>Your jar, only yours</h2>
-    <p class="hint" id="auth-hint">Log in to see your own jar. Nobody else can see your fireflies.</p>
+    <h2>شیشه‌ی تو، فقط برای تو</h2>
+    <p class="hint" id="auth-hint">وارد شو تا شیشه‌ی خودت را ببینی. هیچ‌کس دیگری شب‌تاب‌هایت را نمی‌بیند.</p>
     <div id="auth-form">
       <div class="row">
-        <input id="a-email" type="email" placeholder="Email" autocomplete="email">
-        <input id="a-pass" type="password" placeholder="Password" autocomplete="current-password">
+        <input id="a-email" type="email" placeholder="ایمیل" autocomplete="email">
+        <input id="a-pass" type="password" placeholder="رمز عبور" autocomplete="current-password">
       </div>
       <div class="row" style="margin-top:12px">
-        <button class="add" id="a-login" style="margin:0">Log in</button>
-        <button class="ghost" id="a-signup">Create account</button>
+        <button class="add" id="a-login" style="margin:0">ورود</button>
+        <button class="ghost" id="a-signup">ساخت حساب</button>
       </div>
     </div>
     <div id="auth-user" hidden>
-      <p class="hint">Logged in as <b id="a-who"></b>. This jar is private to you.</p>
-      <button class="ghost" id="a-logout">Log out</button>
+      <p class="hint">وارد شده‌ای با <b id="a-who"></b>. این شیشه فقط برای توست.</p>
+      <button class="ghost" id="a-logout">خروج</button>
     </div>
   </section>
 
   <div class="grid">
     <section class="card jar-zone">
-      <h2>Your jar</h2>
-      <p class="hint">Every entry becomes one firefly. Tap a firefly to see what it was.</p>
+      <h2>شیشه‌ی تو</h2>
+      <p class="hint">هر یادگیری یک شب‌تاب می‌شود. روی هر شب‌تاب بزن تا ببینی چه بود.</p>
       <div class="jar"><div class="lid"></div><div class="glass" id="glass"></div></div>
       <div class="legend" id="legend"></div>
       <p class="jar-caption" id="jar-caption"></p>
     </section>
 
     <section class="card">
-      <h2>Add today's firefly</h2>
-      <p class="hint">Tiny counts. One concept, one bug fixed, one new word.</p>
-      <label>What did you learn?</label>
-      <input id="f-title" placeholder="e.g. Flexbox: justify-content vs align-items">
-      <label>A little more (optional)</label>
-      <textarea id="f-note" placeholder="What clicked? What will you try tomorrow?"></textarea>
-      <label>Category</label>
+      <h2>شب‌تاب امروز</h2>
+      <p class="hint">کوچولو هم حساب است. یک مفهوم، یک باگ، یک کلمه‌ی تازه.</p>
+      <label>امروز چه یاد گرفتی؟</label>
+      <input id="f-title" placeholder="مثلاً: فرق justify-content و align-items در Flexbox">
+      <label>یک کم بیشتر (اختیاری)</label>
+      <textarea id="f-note" placeholder="چه چیزی جا افتاد؟ فردا چه امتحان می‌کنی؟"></textarea>
+      <label>موضوع</label>
       <div class="cats" id="f-cats"></div>
-      <label>Your topics</label>
+      <label>موضوع‌های تو</label>
       <div class="row">
-        <input id="t-name" placeholder="New topic, e.g. Guitar">
+        <input id="t-name" placeholder="موضوع تازه، مثلاً گیتار">
         <input id="t-color" type="color" value="#ffe27a" style="flex:0 0 64px;padding:4px;height:46px">
-        <button class="ghost" id="t-add" style="flex:0 0 92px">Add topic</button>
+        <button class="ghost" id="t-add" style="flex:0 0 92px">افزودن</button>
       </div>
-      <p class="hint" style="margin-top:8px">Pick a name and a color. Your fireflies will glow in your color. Double-tap a topic to remove it.</p>
+      <p class="hint" style="margin-top:8px">یک اسم و یک رنگ انتخاب کن. شب‌تاب‌هایت با رنگ تو می‌درخشند. برای حذف موضوع، دوبار رویش بزن.</p>
       <div class="row">
-        <div><label>Minutes</label><input id="f-min" type="number" min="1" value="30"></div>
-        <div><label>Date</label><input id="f-date" type="date"></div>
+        <div><label>دقیقه</label><input id="f-min" type="number" min="1" value="30"></div>
+        <div><label>تاریخ</label><input id="f-date" type="date"></div>
       </div>
-      <button class="add" id="f-add">Release the firefly</button>
+      <button class="add" id="f-add">شب‌تاب را رها کن</button>
       <div class="row" style="margin-top:12px">
-        <button class="ghost" id="btn-export">Export backup</button>
-        <button class="ghost" id="btn-import">Import backup</button>
+        <button class="ghost" id="btn-export">گرفتن پشتیبان</button>
+        <button class="ghost" id="btn-import">برگرداندن پشتیبان</button>
         <input type="file" id="file-import" accept="application/json" hidden>
       </div>
-      <p class="hint" style="margin-top:12px">Your jar lives in this browser. Export a backup now and then to keep it safe.</p>
+      <p class="hint" style="margin-top:12px">گاهی یک پشتیبان بگیر تا شیشه‌ات امن بماند.</p>
     </section>
   </div>
 
   <section class="card timeline">
-    <h2>The path so far</h2>
-    <p class="hint">Every little step, newest first. This is the big picture being built.</p>
+    <h2>مسیر تا اینجا</h2>
+    <p class="hint">هر قدم کوچولو، تازه‌ترین اول. تصویر بزرگ دارد ساخته می‌شود.</p>
     <div id="list"></div>
   </section>
 
-  <footer>Firefly Jar · made for slow, steady, glowing progress</footer>
+  <footer>شیشه‌ی شب‌تاب · برای پیشرفت آرام، پیوسته و درخشان</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -166,7 +167,7 @@ const sb = (SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let user = null;
 const KEY = "firefly-jar-v1";
-const DEFAULT_TOPICS = {Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
+const DEFAULT_TOPICS = {"فرانت‌اند":"#7dd3fc", "هوش مصنوعی":"#c4b5fd", "انگلیسی":"#86efac", "زندگی":"#fda4af", Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
 let topics = {};
 try { topics = JSON.parse(localStorage.getItem(KEY+"-topics")) || {...DEFAULT_TOPICS}; }
 catch(e){ topics = {...DEFAULT_TOPICS}; }
@@ -187,27 +188,27 @@ function renderTopics(){
   document.querySelectorAll("#f-cats .cat").forEach(b => {
     b.onclick = () => { cat = b.dataset.cat; renderTopics(); };
     b.ondblclick = () => {
-      if(Object.keys(topics).length<=1){ toast("Keep at least one topic"); return; }
+      if(Object.keys(topics).length<=1){ toast("حداقل یک موضوع نگه دار"); return; }
       delete topics[b.dataset.cat];
       if(cat===b.dataset.cat) cat = Object.keys(topics)[0];
       localStorage.setItem(KEY+"-topics", JSON.stringify(topics));
-      renderTopics(); render(); toast("Topic removed. Its fireflies stay in the jar.");
+      renderTopics(); render(); toast("موضوع حذف شد. شب‌تاب‌هایش در شیشه می‌مانند.");
     };
   });
 }
 $("t-add").onclick = () => {
   const name = $("t-name").value.trim();
-  if(!name){ toast("Give your topic a name first"); return; }
+  if(!name){ toast("اول برای موضوعت اسم بگذار"); return; }
   topics[name] = $("t-color").value; cat = name;
   localStorage.setItem(KEY+"-topics", JSON.stringify(topics));
   $("t-name").value=""; renderTopics();
-  toast("Topic added: " + name);
+  toast("موضوع اضافه شد: " + name);
 };
 
 function save(){
   if(sb && user){
     sb.from("entries").upsert(entries.map(e=>({...e, user_id:user.id})))
-      .then(({error})=>{ if(error) toast("Could not save to your account"); });
+      .then(({error})=>{ if(error) toast("ذخیره در حسابت نشد"); });
   } else {
     localStorage.setItem(KEY, JSON.stringify(entries));
   }
@@ -226,21 +227,21 @@ function authUI(){
   $("auth-user").hidden = !user;
   if(user) $("a-who").textContent = user.email;
   if(!sb) $("auth-hint").textContent =
-    "Demo mode: your jar is saved in this browser only. Connect Supabase to enable private accounts for everyone.";
+    "حالت آزمایشی: شیشه‌ات فقط در همین مرورگر ذخیره می‌شود.";
 }
 if(sb){
   sb.auth.getSession().then(async ({data})=>{ user = data.session?.user || null; authUI(); await loadMine(); });
   sb.auth.onAuthStateChange(async (_e, session)=>{ user = session?.user || null; authUI(); await loadMine(); });
 } else { authUI(); }
 $("a-login").onclick = async () => {
-  if(!sb){ toast("Accounts are not connected yet"); return; }
+  if(!sb){ toast("حساب‌ها هنوز وصل نشده‌اند"); return; }
   const {error} = await sb.auth.signInWithPassword({email:$("a-email").value.trim(), password:$("a-pass").value});
-  toast(error ? error.message : "Welcome back to your jar");
+  toast(error ? error.message : "به شیشه‌ات خوش برگشتی");
 };
 $("a-signup").onclick = async () => {
-  if(!sb){ toast("Accounts are not connected yet"); return; }
+  if(!sb){ toast("حساب‌ها هنوز وصل نشده‌اند"); return; }
   const {error} = await sb.auth.signUp({email:$("a-email").value.trim(), password:$("a-pass").value});
-  toast(error ? error.message : "Account created. Check your email to confirm, then log in.");
+  toast(error ? error.message : "حساب ساخته شد. ایمیلت را تایید کن و وارد شو.");
 };
 $("a-logout").onclick = async () => { if(sb) await sb.auth.signOut(); entries=[]; render(); };
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
@@ -287,11 +288,11 @@ function render(){
     glass.appendChild(f);
   });
   $("jar-caption").textContent = all.length===0
-    ? "Your jar is empty and waiting. Add the first small thing you learned today."
-    : all.length<10 ? "A few brave lights. Keep going, the jar notices every one."
-    : all.length<50 ? "Look at that glow. Small steps are becoming a picture."
-    : all.length<150 ? "This jar is seriously shining. That is months of tiny wins."
-    : "A whole sky in a jar. You built this, one day at a time.";
+    ? "شیشه‌ات خالی و منتظر است. اولین یادگیری کوچولوی امروز را اضافه کن."
+    : all.length<10 ? "چند نور شجاع. ادامه بده، شیشه همه را می‌بیند."
+    : all.length<50 ? "آن درخشش را ببین. قدم‌های کوچک دارند تصویر می‌شوند."
+    : all.length<150 ? "این شیشه جدی می‌درخشد. این ماه‌ها پیروزی کوچولوست."
+    : "یک آسمان کامل در یک شیشه. خودت ساختی‌اش، روز به روز.";
 
   $("list").innerHTML = sorted.length ? sorted.map(e => `
     <div class="entry">
@@ -299,11 +300,11 @@ function render(){
       <div>
         <h3>${esc(e.title)}</h3>
         ${e.note?`<p>${esc(e.note)}</p>`:""}
-        <div class="meta"><span class="pill">${esc(e.category)}</span>${e.date} · ${+e.minutes||0} min</div>
+        <div class="meta"><span class="pill">${esc(e.category)}</span>${e.date} · ${+e.minutes||0} دقیقه</div>
       </div>
       <button class="del" data-del="${e.id}" title="Remove">×</button>
     </div>`).join("")
-    : `<div class="empty">No fireflies yet. Today's tiny learning goes here.</div>`;
+    : `<div class="empty">هنوز شب‌تابی نیست. یادگیری کوچولوی امروز اینجا می‌آید.</div>`;
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
     entries = entries.filter(e => e.id !== b.dataset.del); save(); render();
   });
@@ -311,13 +312,13 @@ function render(){
 
 $("f-add").onclick = () => {
   const title = $("f-title").value.trim();
-  if(!title){ toast("Write the small thing you learned first"); $("f-title").focus(); return; }
+  if(!title){ toast("اول یادگیری کوچولویت را بنویس"); $("f-title").focus(); return; }
   entries.push({ id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     title, note: $("f-note").value.trim(), category: cat,
     minutes: Math.max(1, +$("f-min").value||30), date: $("f-date").value || new Date().toISOString().slice(0,10) });
   save(); render();
   $("f-title").value=""; $("f-note").value="";
-  toast("Firefly released. The jar glows a little brighter.");
+  toast("شب‌تاب رها شد. شیشه یک کم روشن‌تر شد.");
 };
 $("f-title").addEventListener("keydown", e => { if(e.key==="Enter") $("f-add").click(); });
 
@@ -334,8 +335,19 @@ $("file-import").onchange = ev => {
     if(!Array.isArray(data)) throw new Error("bad file");
     const ids = new Set(entries.map(e=>e.id));
     entries = entries.concat(data.filter(e=>e && e.title && !ids.has(e.id)));
-    save(); render(); toast("Backup imported. Welcome back, fireflies.");
-  }).catch(()=>toast("That file did not look like a Firefly Jar backup."));
+    save(); render(); toast("پشتیبان برگشت. خوش برگشتید شب‌تاب‌ها.");
+  }).catch(()=>toast("آن فایل شبیه پشتیبان شیشه‌ی شب‌تاب نبود."));
+};
+$("btn-share").onclick = async () => {
+  const all = allEntries();
+  const text = `شیشه‌ی شب‌تاب من ${all.length} شب‌تاب دارد و ${streak()} روز پیاپی روشن مانده است. هر روز یک یادگیری کوچولو. تو هم شیشه‌ی خودت را بساز:`;
+  const url = location.href;
+  if(navigator.share){
+    try { await navigator.share({title:"شیشه‌ی شب‌تاب", text, url}); } catch(e){}
+  } else {
+    await navigator.clipboard.writeText(text + " " + url);
+    toast("متن اشتراک‌گذاری کپی شد");
+  }
 };
 renderTopics();
 render();
