@@ -93,12 +93,7 @@
       <h2>Your jar</h2>
       <p class="hint">Every entry becomes one firefly. Tap a firefly to see what it was.</p>
       <div class="jar"><div class="lid"></div><div class="glass" id="glass"></div></div>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--frontend)"></i>Frontend</span>
-        <span><i class="dot" style="background:var(--ai)"></i>AI</span>
-        <span><i class="dot" style="background:var(--english)"></i>English</span>
-        <span><i class="dot" style="background:var(--life)"></i>Life</span>
-      </div>
+      <div class="legend" id="legend"></div>
       <p class="jar-caption" id="jar-caption"></p>
     </section>
 
@@ -110,12 +105,14 @@
       <label>A little more (optional)</label>
       <textarea id="f-note" placeholder="What clicked? What will you try tomorrow?"></textarea>
       <label>Category</label>
-      <div class="cats" id="f-cats">
-        <button class="cat on" data-cat="Frontend">Frontend</button>
-        <button class="cat" data-cat="AI">AI</button>
-        <button class="cat" data-cat="English">English</button>
-        <button class="cat" data-cat="Life">Life</button>
+      <div class="cats" id="f-cats"></div>
+      <label>Your topics</label>
+      <div class="row">
+        <input id="t-name" placeholder="New topic, e.g. Guitar">
+        <input id="t-color" type="color" value="#ffe27a" style="flex:0 0 64px;padding:4px;height:46px">
+        <button class="ghost" id="t-add" style="flex:0 0 92px">Add topic</button>
       </div>
+      <p class="hint" style="margin-top:8px">Pick a name and a color. Your fireflies will glow in your color. Double-tap a topic to remove it.</p>
       <div class="row">
         <div><label>Minutes</label><input id="f-min" type="number" min="1" value="30"></div>
         <div><label>Date</label><input id="f-date" type="date"></div>
@@ -142,17 +139,43 @@
 
 <script>
 const KEY = "firefly-jar-v1";
-const COLORS = {Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
+const DEFAULT_TOPICS = {Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
+let topics = {};
+try { topics = JSON.parse(localStorage.getItem(KEY+"-topics")) || {...DEFAULT_TOPICS}; }
+catch(e){ topics = {...DEFAULT_TOPICS}; }
+const COLORS = new Proxy({}, {get:(_,k)=> topics[k] || "#ffe27a"});
 const $ = id => document.getElementById(id);
 let entries = [];
 try { entries = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { entries = []; }
-let cat = "Frontend";
+let cat = Object.keys(topics)[0] || "Frontend";
+let sharedEntries = [];
 
 $("f-date").value = new Date().toISOString().slice(0,10);
-document.querySelectorAll("#f-cats .cat").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#f-cats .cat").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); cat = b.dataset.cat;
-});
+function renderTopics(){
+  $("f-cats").innerHTML = Object.keys(topics).map(name =>
+    `<button class="cat${name===cat?" on":""}" data-cat="${esc(name)}">
+       <i class="dot" style="background:${topics[name]}"></i>${esc(name)}</button>`).join("");
+  $("legend").innerHTML = Object.keys(topics).map(name =>
+    `<span><i class="dot" style="background:${topics[name]}"></i>${esc(name)}</span>`).join("");
+  document.querySelectorAll("#f-cats .cat").forEach(b => {
+    b.onclick = () => { cat = b.dataset.cat; renderTopics(); };
+    b.ondblclick = () => {
+      if(Object.keys(topics).length<=1){ toast("Keep at least one topic"); return; }
+      delete topics[b.dataset.cat];
+      if(cat===b.dataset.cat) cat = Object.keys(topics)[0];
+      localStorage.setItem(KEY+"-topics", JSON.stringify(topics));
+      renderTopics(); render(); toast("Topic removed. Its fireflies stay in the jar.");
+    };
+  });
+}
+$("t-add").onclick = () => {
+  const name = $("t-name").value.trim();
+  if(!name){ toast("Give your topic a name first"); return; }
+  topics[name] = $("t-color").value; cat = name;
+  localStorage.setItem(KEY+"-topics", JSON.stringify(topics));
+  $("t-name").value=""; renderTopics();
+  toast("Topic added: " + name);
+};
 
 function save(){ localStorage.setItem(KEY, JSON.stringify(entries)); }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
@@ -163,23 +186,28 @@ function seeded(id, salt){ let h=0; const s=id+salt;
   for(let i=0;i<s.length;i++) h=(h*31 + s.charCodeAt(i))>>>0; return (h%1000)/1000; }
 
 function streak(){
-  const days = new Set(entries.map(e => e.date));
+  const days = new Set(allEntries().map(e => e.date));
   let n=0, d=new Date();
   if(!days.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
   while(days.has(d.toISOString().slice(0,10))){ n++; d.setDate(d.getDate()-1); }
   return n;
 }
 
+function allEntries(){
+  const ids = new Set(entries.map(e=>e.id));
+  return entries.concat(sharedEntries.filter(e=>!ids.has(e.id)));
+}
 function render(){
-  const sorted = [...entries].sort((a,b)=> b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-  $("st-total").textContent = entries.length;
+  const all = allEntries();
+  const sorted = [...all].sort((a,b)=> b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  $("st-total").textContent = all.length;
   $("st-streak").textContent = streak();
   const weekAgo = new Date(Date.now()-6*864e5).toISOString().slice(0,10);
-  $("st-week").textContent = entries.filter(e=>e.date>=weekAgo).length;
-  $("st-min").textContent = entries.reduce((s,e)=>s+(+e.minutes||0),0);
+  $("st-week").textContent = all.filter(e=>e.date>=weekAgo).length;
+  $("st-min").textContent = all.reduce((s,e)=>s+(+e.minutes||0),0);
 
   const glass = $("glass"); glass.innerHTML = "";
-  entries.slice(-220).forEach(e => {
+  all.slice(-220).forEach(e => {
     const f = document.createElement("div"); f.className="firefly";
     const size = 7 + seeded(e.id,"s")*9;
     f.style.width = f.style.height = size+"px";
@@ -193,11 +221,11 @@ function render(){
     f.onclick = () => toast(e.date + " · " + e.title);
     glass.appendChild(f);
   });
-  $("jar-caption").textContent = entries.length===0
+  $("jar-caption").textContent = all.length===0
     ? "Your jar is empty and waiting. Add the first small thing you learned today."
-    : entries.length<10 ? "A few brave lights. Keep going, the jar notices every one."
-    : entries.length<50 ? "Look at that glow. Small steps are becoming a picture."
-    : entries.length<150 ? "This jar is seriously shining. That is months of tiny wins."
+    : all.length<10 ? "A few brave lights. Keep going, the jar notices every one."
+    : all.length<50 ? "Look at that glow. Small steps are becoming a picture."
+    : all.length<150 ? "This jar is seriously shining. That is months of tiny wins."
     : "A whole sky in a jar. You built this, one day at a time.";
 
   $("list").innerHTML = sorted.length ? sorted.map(e => `
@@ -244,7 +272,11 @@ $("file-import").onchange = ev => {
     save(); render(); toast("Backup imported. Welcome back, fireflies.");
   }).catch(()=>toast("That file did not look like a Firefly Jar backup."));
 };
+renderTopics();
 render();
+fetch("entries.json").then(r=>r.ok?r.json():[]).then(data=>{
+  if(Array.isArray(data)){ sharedEntries=data; render(); }
+}).catch(()=>{});
 </script>
 </body>
 </html>
