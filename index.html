@@ -88,6 +88,25 @@
     </div>
   </header>
 
+  <section class="card" id="auth-card" style="margin-top:24px">
+    <h2>Your jar, only yours</h2>
+    <p class="hint" id="auth-hint">Log in to see your own jar. Nobody else can see your fireflies.</p>
+    <div id="auth-form">
+      <div class="row">
+        <input id="a-email" type="email" placeholder="Email" autocomplete="email">
+        <input id="a-pass" type="password" placeholder="Password" autocomplete="current-password">
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="add" id="a-login" style="margin:0">Log in</button>
+        <button class="ghost" id="a-signup">Create account</button>
+      </div>
+    </div>
+    <div id="auth-user" hidden>
+      <p class="hint">Logged in as <b id="a-who"></b>. This jar is private to you.</p>
+      <button class="ghost" id="a-logout">Log out</button>
+    </div>
+  </section>
+
   <div class="grid">
     <section class="card jar-zone">
       <h2>Your jar</h2>
@@ -137,7 +156,15 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Fill these two from your Supabase project (Settings, API). The anon key is
+// public by design; row-level security keeps every jar private.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const sb = (SUPABASE_URL && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let user = null;
 const KEY = "firefly-jar-v1";
 const DEFAULT_TOPICS = {Frontend:"#7dd3fc", AI:"#c4b5fd", English:"#86efac", Life:"#fda4af"};
 let topics = {};
@@ -177,7 +204,45 @@ $("t-add").onclick = () => {
   toast("Topic added: " + name);
 };
 
-function save(){ localStorage.setItem(KEY, JSON.stringify(entries)); }
+function save(){
+  if(sb && user){
+    sb.from("entries").upsert(entries.map(e=>({...e, user_id:user.id})))
+      .then(({error})=>{ if(error) toast("Could not save to your account"); });
+  } else {
+    localStorage.setItem(KEY, JSON.stringify(entries));
+  }
+}
+async function loadMine(){
+  if(sb && user){
+    const {data, error} = await sb.from("entries").select("*").eq("user_id", user.id);
+    if(!error && data) entries = data;
+  } else {
+    try { entries = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ entries = []; }
+  }
+  render();
+}
+function authUI(){
+  $("auth-form").hidden = !!user;
+  $("auth-user").hidden = !user;
+  if(user) $("a-who").textContent = user.email;
+  if(!sb) $("auth-hint").textContent =
+    "Demo mode: your jar is saved in this browser only. Connect Supabase to enable private accounts for everyone.";
+}
+if(sb){
+  sb.auth.getSession().then(async ({data})=>{ user = data.session?.user || null; authUI(); await loadMine(); });
+  sb.auth.onAuthStateChange(async (_e, session)=>{ user = session?.user || null; authUI(); await loadMine(); });
+} else { authUI(); }
+$("a-login").onclick = async () => {
+  if(!sb){ toast("Accounts are not connected yet"); return; }
+  const {error} = await sb.auth.signInWithPassword({email:$("a-email").value.trim(), password:$("a-pass").value});
+  toast(error ? error.message : "Welcome back to your jar");
+};
+$("a-signup").onclick = async () => {
+  if(!sb){ toast("Accounts are not connected yet"); return; }
+  const {error} = await sb.auth.signUp({email:$("a-email").value.trim(), password:$("a-pass").value});
+  toast(error ? error.message : "Account created. Check your email to confirm, then log in.");
+};
+$("a-logout").onclick = async () => { if(sb) await sb.auth.signOut(); entries=[]; render(); };
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
   setTimeout(()=>t.classList.remove("show"), 2600); }
 function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -274,7 +339,7 @@ $("file-import").onchange = ev => {
 };
 renderTopics();
 render();
-fetch("entries.json").then(r=>r.ok?r.json():[]).then(data=>{
+if(!sb) fetch("entries.json").then(r=>r.ok?r.json():[]).then(data=>{
   if(Array.isArray(data)){ sharedEntries=data; render(); }
 }).catch(()=>{});
 </script>
