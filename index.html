@@ -160,8 +160,8 @@
 <script>
 // Fill these two from your Supabase project (Settings, API). The anon key is
 // public by design; row-level security keeps every jar private.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://waxkmnkekkzwnrfrapjl.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndheGttbmtla2t6d25yZnJhcGpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjc5NzcsImV4cCI6MjExMzk0Mzk3N30.W0JI6yulDa84xQQCwS0ZcVLTKR7mnFkGliMIize31F0";
 const sb = (SUPABASE_URL && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let user = null;
