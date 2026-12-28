@@ -22,5 +22,13 @@
     "category": "English",
     "minutes": 15,
     "date": "2026-12-27"
+  },
+  {
+    "id": "muse-2026-12-28-starting-style",
+    "title": "CSS level-up: @starting-style entry animations",
+    "note": "Added by Muse. Give a modal or tooltip a gentle entrance, no JavaScript choreography needed.",
+    "category": "Frontend",
+    "minutes": 20,
+    "date": "2026-12-28"
   }
 ]
