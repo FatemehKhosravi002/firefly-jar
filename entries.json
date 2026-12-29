@@ -30,5 +30,13 @@
     "category": "Frontend",
     "minutes": 20,
     "date": "2026-12-28"
+  },
+  {
+    "id": "muse-2026-12-29-first-test",
+    "title": "Frontend level-up: write one small component test",
+    "note": "Added by Muse. Test what the user sees, like a loading button, not the inside of the component. Brittle tests break, good tests protect.",
+    "category": "Frontend",
+    "minutes": 20,
+    "date": "2026-12-29"
   }
 ]
