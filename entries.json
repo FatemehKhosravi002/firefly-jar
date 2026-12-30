@@ -38,5 +38,13 @@
     "category": "Frontend",
     "minutes": 20,
     "date": "2026-12-29"
+  },
+  {
+    "id": "muse-2026-12-30-anchor-positioning",
+    "title": "CSS level-up: anchor a tooltip to its button",
+    "note": "Added by Muse. Try CSS anchor positioning for one small tooltip, with a simple fallback. Less JavaScript measuring, more CSS magic.",
+    "category": "Frontend",
+    "minutes": 20,
+    "date": "2026-12-30"
   }
 ]
