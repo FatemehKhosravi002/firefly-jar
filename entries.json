@@ -46,5 +46,13 @@
     "category": "Frontend",
     "minutes": 20,
     "date": "2026-12-30"
+  },
+  {
+    "id": "muse-2026-12-31-light-images",
+    "title": "Frontend level-up: make one heavy image light",
+    "note": "Added by Muse. Convert one big image to WebP, set its width and height, and lazy-load it if it is not the hero. Small image, faster page.",
+    "category": "Frontend",
+    "minutes": 20,
+    "date": "2026-12-31"
   }
 ]
