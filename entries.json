@@ -54,5 +54,13 @@
     "category": "Frontend",
     "minutes": 20,
     "date": "2026-12-31"
+  },
+  {
+    "id": "muse-2027-01-02-lang-dir",
+    "title": "Frontend level-up: check lang and dir on one Persian page",
+    "note": "Added by Muse. Make sure the html tag says lang fa and dir rtl, then try a :lang(fa) rule for line height. Small attributes, kinder screen readers.",
+    "category": "Frontend",
+    "minutes": 15,
+    "date": "2027-01-02"
   }
 ]
